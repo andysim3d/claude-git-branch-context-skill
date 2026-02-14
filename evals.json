@@ -1,0 +1,60 @@
+[
+  {
+    "id": "basic-switch",
+    "prompt": "I need to switch from my current feature branch to main to fix a bug. Can you help me save my context and switch branches?",
+    "expectations": [
+      "Asks about current branch or determines it via git command",
+      "Prompts for context information (task description, files, notes)",
+      "Saves context to .claude/repo/ directory",
+      "Executes git checkout or git switch command",
+      "Confirms successful branch switch",
+      "Loads and presents context for main branch (if exists)"
+    ]
+  },
+  {
+    "id": "uncommitted-changes",
+    "prompt": "git-switch-branch hotfix-login\n\nNote: There are uncommitted changes in src/auth/oauth.py",
+    "expectations": [
+      "Detects uncommitted changes",
+      "Asks user what to do: stash, commit, or abort",
+      "Provides clear options with explanations",
+      "Handles user choice appropriately",
+      "Does not lose uncommitted work"
+    ]
+  },
+  {
+    "id": "new-branch-context",
+    "prompt": "I'm switching to a brand new feature branch called feature-notifications. Set up context for me.",
+    "expectations": [
+      "Recognizes this is a new branch without existing context",
+      "Asks for task description and goals",
+      "Creates new context file at .claude/repo/feature-notifications.json",
+      "Initializes context with provided information",
+      "Suggests next steps for getting started"
+    ]
+  },
+  {
+    "id": "restore-old-context",
+    "prompt": "Switch back to feature-payment branch that I worked on 3 days ago",
+    "expectations": [
+      "Saves current branch context",
+      "Switches to feature-payment branch",
+      "Loads existing context file",
+      "Shows when last worked on",
+      "Displays task, files, and next steps",
+      "Mentions any new commits since last session"
+    ]
+  },
+  {
+    "id": "context-quality",
+    "prompt": "Save my context. I'm working on stuff.",
+    "expectations": [
+      "Identifies vague task description",
+      "Asks clarifying questions to improve context quality",
+      "Prompts for specific task focus",
+      "Requests file list or determines from git status",
+      "Encourages concrete next steps",
+      "Saves well-structured context file"
+    ]
+  }
+]
